@@ -50,12 +50,8 @@ public class Controller {
 
         );
 
-        Map<String,Object> respostaProd = new HashMap<>();
-        respostaProd.put("dados",prod);
-        respostaProd.put("Retorno",PostMensagem);
-
         prodList.add(prod);
-        return ResponseEntity.status(200).body(respostaProd);
+        return respostaDeSucesso(prod);
     }
 
 
@@ -75,11 +71,8 @@ public class Controller {
 
         );
 
-        Map<String,Object> respostaServ = new HashMap<>();
-        respostaServ.put("dados",serv);
-        respostaServ.put("Retorno",PostMensagem);
         servList.add(serv);
-        return ResponseEntity.status(200).body(respostaServ);
+        return respostaDeSucesso(serv);
     }
 
     @GetMapping("/relatorioServicos")
@@ -127,13 +120,17 @@ public class Controller {
                 item.getProduto(),
                 item.getAlimento()
         );
-        Map<String,Object> respostaItem =new HashMap<>();
-        respostaItem.put("dados",itensDeVenda);
-        respostaItem.put("Retorno",PostMensagem);
-
         itemList.add(itensDeVenda);
-        return ResponseEntity.status(200).body(respostaItem);
+        return respostaDeSucesso(itensDeVenda);
     }
+
+    private ResponseEntity<Object> respostaDeSucesso(Object dados) {
+        Map<String, Object> resposta = new HashMap<>();
+        resposta.put("dados", dados);
+        resposta.put("Retorno", PostMensagem);
+        return ResponseEntity.ok(resposta);
+    }
+
     @GetMapping("/cabecalho")
     public List<CabecalhoDTO> getAllCab() {
         return List.copyOf(cabecalhos);
