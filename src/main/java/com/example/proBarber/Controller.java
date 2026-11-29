@@ -87,27 +87,33 @@ public class Controller {
         Map<String, Object> relatorioServicos = new HashMap<>();
 
         servList.sort((s1, s2) -> s1.getNomeServico().compareToIgnoreCase(s2.getNomeServico()));
+        relatorioServicos.put("relatorio", montarRelatorioServicos(servList));
+        return ResponseEntity.ok(relatorioServicos);
+    }
 
+    private String montarRelatorioServicos(final List<Servicos> servicos) {
         StringBuilder relatorio = new StringBuilder();
         double valorTotalServicos = 0;
 
         relatorio.append("Relatório de Serviços\n");
         relatorio.append("----------------------\n");
 
-        for (Servicos servico : servList) {
-            relatorio.append("ID: ").append(servico.getId()).append("\n");
-            relatorio.append("Nome do Serviço: ").append(servico.getNomeServico()).append("\n");
-            relatorio.append("Valor do Serviço: R$ ").append(servico.getValorServico()).append("\n");
-            relatorio.append("----------------------\n");
-
+        for (Servicos servico : servicos) {
+            acrescentarServico(relatorio, servico);
             valorTotalServicos += servico.getValorServico();
         }
 
-        relatorio.append("Total de Serviços: ").append(servList.size()).append("\n");
+        relatorio.append("Total de Serviços: ").append(servicos.size()).append("\n");
         relatorio.append("Valor Total dos Serviços: R$ ").append(valorTotalServicos).append("\n");
+        return relatorio.toString();
+    }
 
-        relatorioServicos.put("relatorio", relatorio.toString());
-        return ResponseEntity.ok(relatorioServicos);
+    private void acrescentarServico(
+            final StringBuilder relatorio, final Servicos servico) {
+        relatorio.append("ID: ").append(servico.getId()).append("\n");
+        relatorio.append("Nome do Serviço: ").append(servico.getNomeServico()).append("\n");
+        relatorio.append("Valor do Serviço: R$ ").append(servico.getValorServico()).append("\n");
+        relatorio.append("----------------------\n");
     }
 
 
