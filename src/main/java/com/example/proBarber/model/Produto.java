@@ -14,7 +14,7 @@ public class Produto{
     @Column(
             name = "nomeProduto", length = 50
     )
-    private String nomeProduto;
+    private String nome;
 
     @Column(
             name = "Descricao", length = 100
@@ -47,12 +47,12 @@ public class Produto{
         this.id = id;
     }
 
-    public String getNomeProduto() {
-        return nomeProduto;
+    public String getNome() {
+        return nome;
     }
 
-    public void setNomeProduto(String nomeProduto) {
-        this.nomeProduto = nomeProduto;
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
     public String getDescricao() {
