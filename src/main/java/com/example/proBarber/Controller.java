@@ -95,10 +95,7 @@ public class Controller {
         relatorio.append("----------------------\n");
 
         for (Servicos servico : servList) {
-            relatorio.append("ID: ").append(servico.getId()).append("\n");
-            relatorio.append("Nome do Serviço: ").append(servico.getNomeServico()).append("\n");
-            relatorio.append("Valor do Serviço: R$ ").append(servico.getValorServico()).append("\n");
-            relatorio.append("----------------------\n");
+            relatorio.append(servico.gerarTextoRelatorio());
 
             valorTotalServicos += servico.getValorServico();
         }
@@ -112,28 +109,19 @@ public class Controller {
 
 
     //Get e Post do item
-    @GetMapping("/item")
-    public List<ItensDeVenda> item(){
-        return itemList;
-    }
-
     @PostMapping("/item")
-    public ResponseEntity<Object> insert(@RequestBody ItensDeVenda item){
-        ItensDeVenda itensDeVenda = new ItensDeVenda(
-                item.getId(),
-                item.getPedidoNumero(),
-                item.getValorRecebido(),
-                item.getServico(),
-                item.getProduto(),
-                item.getAlimento()
-        );
-        Map<String,Object> respostaItem =new HashMap<>();
-        respostaItem.put("dados",itensDeVenda);
-        respostaItem.put("Retorno",PostMensagem);
+        public ResponseEntity<Object> insert(@RequestBody ItensDeVenda item) {
 
-        itemList.add(itensDeVenda);
-        return ResponseEntity.status(200).body(respostaItem);
-    }
+            ItensDeVenda itensDeVenda = new ItensDeVenda(item);
+
+            Map<String,Object> respostaItem = new HashMap<>();
+            respostaItem.put("dados", itensDeVenda);
+            respostaItem.put("Retorno", PostMensagem);
+
+            itemList.add(itensDeVenda);
+
+            return ResponseEntity.status(200).body(respostaItem);
+        }
     @GetMapping("/cabecalho")
     public List<CabecalhoDTO> getAllCab() {
         return List.copyOf(cabecalhos);

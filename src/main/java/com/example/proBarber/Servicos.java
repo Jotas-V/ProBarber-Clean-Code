@@ -42,4 +42,11 @@ public class Servicos {
         this.id = id;
     }
 
+    public String gerarTextoRelatorio() {
+        return "ID: " + id + "\n"
+                + "Nome do Serviço: " + nomeServico + "\n"
+                + "Valor do Serviço: R$ " + valorServico + "\n"
+                + "----------------------\n";
+    }
+
 }

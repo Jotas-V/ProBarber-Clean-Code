@@ -9,7 +9,14 @@ public class ItensDeVenda {
     private Produtos[] produto;
     private Geladeira[] alimento;
 
-    public ItensDeVenda(int id, int pedidoNumero, Double valorRecebido, Servicos[] servico, Produtos[] produto, Geladeira[] alimento) {
+    public ItensDeVenda(
+        int id, 
+        int pedidoNumero, 
+        Double valorRecebido, 
+        Servicos[] servico, 
+        Produtos[] produto, 
+        Geladeira[] alimento) {
+
         this.id = id;
         this.pedidoNumero = pedidoNumero;
         this.valorRecebido = valorRecebido;
@@ -17,6 +24,17 @@ public class ItensDeVenda {
         this.produto = produto;
         this.alimento = alimento;
     }
+
+    public ItensDeVenda(ItensDeVenda outro) {
+    this(
+            outro.getId(),
+            outro.getPedidoNumero(),
+            outro.getValorRecebido(),
+            outro.getServico(),
+            outro.getProduto(),
+            outro.getAlimento()
+    );
+}
 
     public int getPedidoNumero() {
         return pedidoNumero;
